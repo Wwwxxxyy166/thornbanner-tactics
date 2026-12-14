@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornbanner Tactics</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(1100px 520px at 50% -8%, #3d5a3a 0%, transparent 60%),
+      radial-gradient(800px 500px at 88% 110%, #5a3a22 0%, transparent 55%),
+      linear-gradient(180deg, #141d16 0%, #0c120d 100%);
+    color: #f0e6cf;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 10px 18px;
+  }
+  header { text-align: center; margin-bottom: 8px; }
+  h1 {
+    margin: 0; font-size: 34px; letter-spacing: 3px; font-weight: 700;
+    color: #f5d98b; text-shadow: 0 2px 0 #5a3a14, 0 4px 14px rgba(0,0,0,.65);
+  }
+  h1 .thorn { color: #9fd08a; }
+  .sub { margin: 3px 0 0; font-size: 14px; font-style: italic; color: #cdbd97; letter-spacing: .4px; }
+  #wrap { position: relative; line-height: 0; }
+  canvas {
+    width: min(1200px, 98vw); height: auto; display: block;
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.7), 0 0 0 3px #6b4d24, 0 0 0 6px #2c2113;
+    background: #1a2618; cursor: pointer; touch-action: manipulation;
+  }
+  footer {
+    margin-top: 10px; font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 13px; color: #b7a982; text-align: center; line-height: 1.55;
+  }
+  footer b { color: #f0e6cf; font-weight: 600; }
+  kbd {
+    font-family: inherit; background: #26301f; border: 1px solid #4a5a3a;
+    border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: #e8dcbb;
+  }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="thorn">&#10087;</span> THORNBANNER TACTICS <span class="thorn">&#10087;</span></h1>
+  <p class="sub">Four sworn blades against the creeping Gloom &mdash; hold the ford, climb the ember hills, fell the Revenant.</p>
+</header>
+<div id="wrap">
+  <canvas id="game" width="1200" height="720"
+    aria-label="Thornbanner Tactics: a turn-based tactics game. Select a hero, move on the highlighted tiles, then attack or heal. End your turn and the enemy force moves."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<footer>
+  <b>Mouse:</b> click a hero &rarr; click a blue tile to move &rarr; click a red-ringed foe to strike (or <b>Wait</b>).
+  &nbsp;<b>Keys:</b> <kbd>WASD</kbd>/<kbd>&larr;&uarr;&darr;&rarr;</kbd> cursor &middot; <kbd>Enter</kbd> select/confirm &middot;
+  <kbd>Tab</kbd> next hero &middot; <kbd>U</kbd> undo move &middot; <kbd>E</kbd> end turn &middot; <kbd>H</kbd> help &middot; <kbd>R</kbd> restart map
+</footer>
+<script src="./src/main.js"></script>
+</body>
+</html>
